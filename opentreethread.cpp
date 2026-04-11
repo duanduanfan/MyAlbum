@@ -33,7 +33,7 @@ void OpenTreeThread::OpenProTree(const QString &src_path, int &file_count, QTree
 {
     QDir src_dir(src_path);
     auto name = src_dir.dirName();
-    auto *item = new ProTreeItem(self, name, src_path, TreeItemPro);
+    auto *item = new ProTreeItem(self, name, src_path, TreeItemRoot);
     item->setData(0, Qt::DisplayRole, name);
     item->setData(0, Qt::DecorationRole, QIcon(":/icon/dir.png"));
     item->setData(0, Qt::ToolTipRole, src_path);
@@ -66,11 +66,13 @@ void OpenTreeThread::RecursiveProTree(const QString &src_path, int &file_count,
             emit SigUpdataProgress(file_count);
 
             auto *item = new ProTreeItem(parent, fileInfo.fileName(),
-                                         fileInfo.absoluteFilePath(), root, TreeItemPro);
+                                         fileInfo.absoluteFilePath(), root, TreeItemDir);
 
             item->setData(0, Qt::DisplayRole, fileInfo.fileName());
             item->setData(0, Qt::DecorationRole, QIcon(":/icon/dir.png"));
             item->setData(0, Qt::ToolTipRole, fileInfo.absoluteFilePath());
+
+            item->setPreDirItem(parent);
 
             RecursiveProTree(fileInfo.absoluteFilePath(), file_count, self, root, item, preitem);
         } else {

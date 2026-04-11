@@ -30,7 +30,7 @@ MainWindow::MainWindow(QWidget *parent)
     menu_file->addAction(act_open_pro);
 
     // 常见设置菜单
-    QMenu * menu_set = menuBar()->addMenu("设置(&S)");
+    QMenu * menu_set = menuBar()->addMenu(tr("设置(&S)"));
     //设置背景音乐
     QAction *act_music = new QAction(QIcon(":/icon/music.png"), tr("背景音乐"), this);
     act_music->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_M));

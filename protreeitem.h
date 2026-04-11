@@ -15,8 +15,10 @@ public:
     QTreeWidgetItem *GetRoot();
     void SetPreItem(QTreeWidgetItem *item);
     void setNextItem(QTreeWidgetItem *item);
+    void setPreDirItem(QTreeWidgetItem *item);   //
     ProTreeItem *GetPreItem();
     ProTreeItem *GetNextItem();
+    ProTreeItem *GetPreDirItem();    //
     ProTreeItem *GetLastPicChild();
     ProTreeItem *GetFirstPicChild();
 private:
@@ -25,6 +27,7 @@ private:
     QTreeWidgetItem *_root;
     QTreeWidgetItem *_pre_item;
     QTreeWidgetItem *_next_item;
+    QTreeWidgetItem *_pre_dir_item;    //
 };
 
 #endif // PROTREEITEM_H

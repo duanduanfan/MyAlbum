@@ -5,14 +5,16 @@
 
 ProTreeItem::ProTreeItem(QTreeWidget *view, const QString &name,
                          const QString &path, int type)
-    :QTreeWidgetItem(view, type),_path(path),_name(name),_root(this),_pre_item(nullptr),_next_item(nullptr)
+    :QTreeWidgetItem(view, type),_path(path),_name(name),_root(this),_pre_item(nullptr),
+    _next_item(nullptr), _pre_dir_item(nullptr)
 {
 
 }
 
 ProTreeItem::ProTreeItem(QTreeWidgetItem *parent, const QString &name, const QString &path,
                          QTreeWidgetItem *root, int type)
-    :QTreeWidgetItem(parent, type), _path(path), _name(name), _root(root), _pre_item(nullptr), _next_item(nullptr)
+    :QTreeWidgetItem(parent, type), _path(path), _name(name), _root(root), _pre_item(nullptr),
+    _next_item(nullptr), _pre_dir_item(nullptr)
 {
 
 }
@@ -42,6 +44,11 @@ void ProTreeItem::setNextItem(QTreeWidgetItem *item)
     _next_item = item;
 }
 
+void ProTreeItem::setPreDirItem(QTreeWidgetItem *item)
+{
+    _pre_dir_item = item;
+}
+
 
 
 ProTreeItem *ProTreeItem::GetPreItem()
@@ -54,6 +61,11 @@ ProTreeItem *ProTreeItem::GetPreItem()
 ProTreeItem *ProTreeItem::GetNextItem()
 {
     return dynamic_cast<ProTreeItem *>(_next_item);
+}
+
+ProTreeItem *ProTreeItem::GetPreDirItem()
+{
+    return dynamic_cast<ProTreeItem *>(_pre_dir_item);
 }
 
 

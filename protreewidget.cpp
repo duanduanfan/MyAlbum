@@ -75,6 +75,20 @@ void ProTreeWidget::SlotItemPressed(QTreeWidgetItem *pressedItem, int colum)
             menu.addAction(_action_closepro);
             menu.addAction(_action_slideshow);
             menu.exec(QCursor::pos());
+        } else if(itemtype == TreeItemDir) {
+            qDebug() << "itemtype == TreeItemDir" << endl;
+            _right_btn_item = pressedItem;
+            menu.addAction(_action_setstart);
+            menu.addAction(_action_slideshow);
+            menu.exec(QCursor::pos());
+        } else if(itemtype == TreeItemRoot) {
+            qDebug() << "itemtype == TreeItemRoot" << endl;
+            _right_btn_item = pressedItem;
+            menu.addAction(_action_import);
+            menu.addAction(_action_setstart);
+            menu.addAction(_action_closepro);
+            menu.addAction(_action_slideshow);
+            menu.exec(QCursor::pos());
         }
     }
 }
@@ -209,6 +223,7 @@ void ProTreeWidget::SlotClosePro()
     auto index_right_btn = this->indexOfTopLevelItem(_right_btn_item);
     auto *protreeitem = dynamic_cast<ProTreeItem *>(_right_btn_item);
     auto *selecteditem = dynamic_cast<ProTreeItem *>(_selected_item);
+    auto *activeitem = dynamic_cast<ProTreeItem *>(_active_item);
     auto delete_path = protreeitem->GetPath();
     _set_path.remove(delete_path);
 
@@ -217,7 +232,8 @@ void ProTreeWidget::SlotClosePro()
         delete_dir.removeRecursively();
     }
 
-    if(protreeitem == _active_item) {
+    if(activeitem && protreeitem == activeitem->GetRoot()) {
+        activeitem = nullptr;
         _active_item = nullptr;
     }
 

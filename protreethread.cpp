@@ -22,7 +22,8 @@ ProTreeThread::~ProTreeThread()
 
 }
 
-void ProTreeThread::CreateProTree(const QString &src_path, const QString &dist_path, QTreeWidgetItem *parent_item, int &file_count, QTreeWidget *self, QTreeWidgetItem *root, QTreeWidgetItem *preItem)
+void ProTreeThread::CreateProTree(const QString &src_path, const QString &dist_path, QTreeWidgetItem *parent_item,
+                                  int &file_count, QTreeWidget *self, QTreeWidgetItem *root, QTreeWidgetItem *preItem)
 {
     if(_bstop) {
         return;
@@ -30,6 +31,10 @@ void ProTreeThread::CreateProTree(const QString &src_path, const QString &dist_p
 
     bool needcopy = true;
     if(src_path == dist_path) {
+        needcopy = false;
+    }
+
+    if(root->type() != TreeItemPro) {
         needcopy = false;
     }
 
@@ -63,11 +68,13 @@ void ProTreeThread::CreateProTree(const QString &src_path, const QString &dist_p
             }
 
             auto *item = new ProTreeItem(parent_item, fileInfo.fileName(), sub_dist_path,
-                                            root, TreeItemPro);
+                                            root, TreeItemDir);
 
             item->setData(0, Qt::DisplayRole, fileInfo.fileName());
             item->setData(0, Qt::DecorationRole, QIcon(":/icon/dir.png"));
             item->setData(0, Qt::ToolTipRole, sub_dist_path);
+
+            item->setPreDirItem(parent_item);
 
             CreateProTree(fileInfo.filePath(), sub_dist_path, item, file_count, self, root, preItem);
         } else {

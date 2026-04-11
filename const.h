@@ -4,9 +4,11 @@
 #endif // CONST_H
 
 enum TreeItemType {
-    TreeItemPro = 1, //表示项目的条目
+    TreeItemPro = 1, //表示项目被创建的条目
+    TreeItemRoot, // 表示项目的根目录
     TreeItemDir, // 表示项目的文件夹
-    TreeItemPic // 表示项目的图片
+    TreeItemPic, // 表示项目的图片
+    TreeItemVideo // 表示项目的视频
 };
 
 enum PicBtnState {
