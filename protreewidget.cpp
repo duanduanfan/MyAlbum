@@ -67,7 +67,7 @@ void ProTreeWidget::SlotItemPressed(QTreeWidgetItem *pressedItem, int colum)
         qDebug() << "QGuiApplication::mouseButtons() == Qt::RightButton" << endl;
         QMenu menu(this);
         int itemtype = pressedItem->type();
-        if(itemtype == TreeItemPro) {
+        if(itemtype == TreeItemPro || itemtype == TreeItemRoot) {
             qDebug() << "itemtype == TreeItemPro" << endl;
             _right_btn_item = pressedItem;
             menu.addAction(_action_import);
@@ -79,14 +79,6 @@ void ProTreeWidget::SlotItemPressed(QTreeWidgetItem *pressedItem, int colum)
             qDebug() << "itemtype == TreeItemDir" << endl;
             _right_btn_item = pressedItem;
             menu.addAction(_action_setstart);
-            menu.addAction(_action_slideshow);
-            menu.exec(QCursor::pos());
-        } else if(itemtype == TreeItemRoot) {
-            qDebug() << "itemtype == TreeItemRoot" << endl;
-            _right_btn_item = pressedItem;
-            menu.addAction(_action_import);
-            menu.addAction(_action_setstart);
-            menu.addAction(_action_closepro);
             menu.addAction(_action_slideshow);
             menu.exec(QCursor::pos());
         }
