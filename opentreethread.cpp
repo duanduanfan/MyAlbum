@@ -44,7 +44,7 @@ void OpenTreeThread::OpenProTree(const QString &src_path, int &file_count, QTree
 
 
 
-void OpenTreeThread::RecursiveProTree(const QString &src_path, int &file_count,
+QTreeWidgetItem *OpenTreeThread::RecursiveProTree(const QString &src_path, int &file_count,
                                       QTreeWidget *self, QTreeWidgetItem *root,
                                       QTreeWidgetItem *parent, QTreeWidgetItem *preitem)
 {
@@ -55,12 +55,12 @@ void OpenTreeThread::RecursiveProTree(const QString &src_path, int &file_count,
 
     for(int i = 0; i < list.size(); i ++) {
         if(_bstop) {
-            return;
+            return nullptr;
         }
         QFileInfo fileInfo = list.at(i);
         bool bIsDir = fileInfo.isDir();
         if(bIsDir) {
-            if(_bstop) return;
+            if(_bstop) return nullptr;
 
             file_count ++;
             emit SigUpdataProgress(file_count);
@@ -74,9 +74,14 @@ void OpenTreeThread::RecursiveProTree(const QString &src_path, int &file_count,
 
             item->setPreDirItem(parent);
 
-            RecursiveProTree(fileInfo.absoluteFilePath(), file_count, self, root, item, preitem);
+            auto pre = dynamic_cast<ProTreeItem *>(RecursiveProTree(fileInfo.absoluteFilePath(),
+                                                                    file_count, self, root, item, preitem));
+            if(pre) {
+                preitem = pre;
+            }
+
         } else {
-            if(_bstop) return;
+            if(_bstop) return nullptr;
 
             const QString suffix = fileInfo.completeSuffix();
             if(suffix != "png" && suffix != "jpeg" && suffix != "jpg") {
@@ -102,6 +107,8 @@ void OpenTreeThread::RecursiveProTree(const QString &src_path, int &file_count,
             preitem = item;
         }
     }
+
+    return preitem;
 }
 
 void OpenTreeThread::SlotCancelProgress()

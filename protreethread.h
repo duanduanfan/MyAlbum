@@ -15,7 +15,7 @@ protected:
     virtual void run();
 
 private:
-    void CreateProTree(const QString &src_path, const QString &dist_path, QTreeWidgetItem *parent_item,
+    QTreeWidgetItem *CreateProTree(const QString &src_path, const QString &dist_path, QTreeWidgetItem *parent_item,
                         int &file_count, QTreeWidget *self, QTreeWidgetItem *root , QTreeWidgetItem *preItem = nullptr);
 
     QString _src_path;

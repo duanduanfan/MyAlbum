@@ -2,11 +2,12 @@
 
 #include <QTimer>
 #include <QPainter>
+#include <QDebug>
 
 #include "protreeitem.h"
 
 PicAnimationWid::PicAnimationWid(QWidget *parent)
-    : QWidget{parent}, _factor(0.0), _cur_item(nullptr), _b_start(false)
+    : QWidget{parent}, _factor(0.0), _start_item(nullptr), _last_item(nullptr), _cur_item(nullptr), _b_start(false)
 {
     _timer = new QTimer(this);
     connect(_timer, &QTimer::timeout, this, &PicAnimationWid::TimeOut);
@@ -56,6 +57,10 @@ void PicAnimationWid::Stop()
 
 void PicAnimationWid::Start()
 {
+    if(!_cur_item) {
+        SetPixmap(_start_item);
+    }
+
     emit SigStart();
     emit SigStartMusic();
     _factor = 0;
@@ -79,10 +84,18 @@ void PicAnimationWid::SetPixmap(QTreeWidgetItem *item)
     if(_map_items.find(path) == _map_items.end()) {
         _map_items[path] = tree_item;
         // 发送更新预览列表逻辑
+        qDebug() << "发送了" << path;
         emit SigUpPreList(item);
     }
 
     emit SigSelectItem(item);
+
+    if(_cur_item == _last_item) {
+        Stop();
+        update();
+        return;
+    }
+
     auto *next_item = tree_item->GetNextItem();
     if(!next_item) {
         return;
@@ -189,6 +202,12 @@ void PicAnimationWid::SlidePre()
     }
     SetPixmap(pre_item);
     update();
+}
+
+void PicAnimationWid::SetStartAndLastItem(QTreeWidgetItem *start, QTreeWidgetItem *last)
+{
+    _start_item = start;
+    _last_item = last;
 }
 
 

@@ -16,7 +16,7 @@ public:
 protected:
     virtual void run();
 private:
-    void RecursiveProTree(const QString &src_path, int &file_count, QTreeWidget *self,
+    QTreeWidgetItem * RecursiveProTree(const QString &src_path, int &file_count, QTreeWidget *self,
                           QTreeWidgetItem *root, QTreeWidgetItem *parent, QTreeWidgetItem *preitem);
 
     QString _src_path;

@@ -58,7 +58,7 @@ SlideShowDig::SlideShowDig(QWidget *parent, QTreeWidgetItem *first_item,
     connect(ui->picAnimation, &PicAnimationWid::SigStopMusic,
             _protree_widget, &ProTreeWidget::SlotStopMusic);
 
-    ui->picAnimation->SetPixmap(_first_item);
+    ui->picAnimation->SetStartAndLastItem(_first_item, _last_item);
 
     ui->picAnimation->Start();
 }

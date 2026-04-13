@@ -22,11 +22,11 @@ ProTreeThread::~ProTreeThread()
 
 }
 
-void ProTreeThread::CreateProTree(const QString &src_path, const QString &dist_path, QTreeWidgetItem *parent_item,
+QTreeWidgetItem *ProTreeThread::CreateProTree(const QString &src_path, const QString &dist_path, QTreeWidgetItem *parent_item,
                                   int &file_count, QTreeWidget *self, QTreeWidgetItem *root, QTreeWidgetItem *preItem)
 {
     if(_bstop) {
-        return;
+        return nullptr;
     }
 
     bool needcopy = true;
@@ -48,13 +48,13 @@ void ProTreeThread::CreateProTree(const QString &src_path, const QString &dist_p
     QFileInfoList list = import_dir.entryInfoList();
     for(int i = 0; i < list.size(); i ++) {
         if(_bstop) {
-            return;
+            return nullptr;
         }
 
         QFileInfo fileInfo = list.at(i);
         bool bIsDir = fileInfo.isDir();
         if(bIsDir) {
-            if(_bstop) return;
+            if(_bstop) return nullptr;
 
             file_count ++;
             emit SigUpdataProgress(file_count);
@@ -98,9 +98,15 @@ void ProTreeThread::CreateProTree(const QString &src_path, const QString &dist_p
 
             item->setPreDirItem(parent_item);
 
-            CreateProTree(fileInfo.filePath(), sub_dist_path, item, file_count, self, root, preItem);
+            auto *pre = dynamic_cast<ProTreeItem *>(CreateProTree(fileInfo.filePath(), sub_dist_path,
+                                                                  item, file_count, self, root, preItem));
+
+            if(pre) {
+                preItem = pre;
+            }
+
         } else {
-            if(_bstop) return;
+            if(_bstop) return nullptr;
 
             const QString &suffix = fileInfo.completeSuffix();
             if(suffix != "png" && suffix != "jpeg" && suffix != "jpg") {
@@ -149,6 +155,8 @@ void ProTreeThread::CreateProTree(const QString &src_path, const QString &dist_p
         }
 
     }
+
+    return preItem;
 }
 
 void ProTreeThread::run()

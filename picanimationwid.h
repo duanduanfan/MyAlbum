@@ -15,6 +15,7 @@ public:
     void Stop();
     void SlideNext();
     void SlidePre();
+    void SetStartAndLastItem(QTreeWidgetItem *start, QTreeWidgetItem *last);
 protected:
     virtual void paintEvent(QPaintEvent *event);
 private:
@@ -23,6 +24,8 @@ private:
     QTimer *_timer;
     QPixmap _pixmap1;
     QPixmap _pixmap2;
+    QTreeWidgetItem *_start_item;
+    QTreeWidgetItem *_last_item;
     QTreeWidgetItem *_cur_item;
     QMap<QString, QTreeWidgetItem *> _map_items;
     bool _b_start;

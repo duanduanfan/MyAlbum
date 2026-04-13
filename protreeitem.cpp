@@ -121,7 +121,7 @@ ProTreeItem *ProTreeItem::GetFirstPicChild()
         }
 
         first_child = first_tree_child->GetFirstPicChild();
-        if(!first_tree_child) {
+        if(!first_child) {
             continue;
         }
 
