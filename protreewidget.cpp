@@ -58,7 +58,6 @@ void ProTreeWidget::AddProToTree(const QString &name, const QString &path)
     // this->addTopLevelItem(item);
 }
 
-
 void ProTreeWidget::SlotItemPressed(QTreeWidgetItem *pressedItem, int colum)
 {
     Q_UNUSED(colum);
@@ -126,12 +125,23 @@ void ProTreeWidget::SlotImport()
     if(fileNames.length() <= 0) {
         return;
     }
+
+    auto current_item = dynamic_cast<ProTreeItem *>(_right_btn_item);
+    auto last_item = current_item->GetLastPicChild();
+
+    if(last_item) {
+        qDebug() << "last_item path" << last_item->GetPath();
+    } else {
+        qDebug() << "last_item is nullptr" << endl;
+    }
+
+
     // 默认只取第一个文件夹
     QString import_path = fileNames.at(0);
     int file_count = 0;
     _dialog_progress = new QProgressDialog(this);
 
-    _thread_create_pro = std::make_shared<ProTreeThread>(std::ref(import_path), std::ref(path), _right_btn_item,
+    _thread_create_pro = std::make_shared<ProTreeThread>(std::ref(import_path), std::ref(path), _right_btn_item, last_item,
                                                         file_count, this, _right_btn_item, nullptr);
 
 

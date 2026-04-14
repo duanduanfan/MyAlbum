@@ -7,10 +7,11 @@
 ProTreeThread::ProTreeThread(const QString &src_path,
                              const QString &dist_path,
                              QTreeWidgetItem *parent_item,
+                             QTreeWidgetItem *pre_item,
                              int file_count, QTreeWidget *self,
                              QTreeWidgetItem *root, QObject *parent)
     :QThread(parent), _src_path(src_path), _dist_path(dist_path),
-    _file_count(file_count), _parent_item(parent_item), _self(self),
+    _file_count(file_count), _parent_item(parent_item), _previous_item(pre_item),  _self(self),
     _root(root), _bstop(false)
 {
 
@@ -18,9 +19,7 @@ ProTreeThread::ProTreeThread(const QString &src_path,
 
 
 ProTreeThread::~ProTreeThread()
-{
-
-}
+{}
 
 QTreeWidgetItem *ProTreeThread::CreateProTree(const QString &src_path, const QString &dist_path, QTreeWidgetItem *parent_item,
                                   int &file_count, QTreeWidget *self, QTreeWidgetItem *root, QTreeWidgetItem *preItem)
@@ -159,12 +158,39 @@ QTreeWidgetItem *ProTreeThread::CreateProTree(const QString &src_path, const QSt
     return preItem;
 }
 
+void ProTreeThread::releaseMemory(QTreeWidgetItem *item)
+{
+    if(item->type() == TreeItemPic) {
+        delete item;
+        item = nullptr;
+        return;
+    }
+
+    auto _item = dynamic_cast<ProTreeItem *>(item);
+    int child_count = _item->childCount();
+    for(int i = 0; i < child_count; i ++) {
+        auto child = _item->child(i);
+
+        if(child->type() == TreeItemDir || child->type() == TreeItemRoot || child->type() == TreeItemPro) {
+            releaseMemory(child);
+            continue;
+        }
+
+        delete child;
+        child = nullptr;
+    }
+
+    delete _item;
+    _item = nullptr;
+}
+
 void ProTreeThread::run()
 {
-    CreateProTree(_src_path, _dist_path, _parent_item, _file_count, _self, _root);
+    CreateProTree(_src_path, _dist_path, _parent_item, _file_count, _self, _root, _previous_item);
     if(_bstop) {
         auto path = dynamic_cast<ProTreeItem *>(_root)->GetPath();
         auto index = _self->indexOfTopLevelItem(_root);
+        // 当删除了顶层的item后，其child的内存会被自动delete释放不需要手动来
         delete _self->takeTopLevelItem(index);
         QDir dir(path);
         dir.removeRecursively();

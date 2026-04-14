@@ -10,6 +10,35 @@ OpenTreeThread::OpenTreeThread(const QString &src_path, int file_count,
     _self(self), _bstop(false), _root(nullptr)
 {}
 
+OpenTreeThread::~OpenTreeThread()
+{}
+
+void OpenTreeThread::releaseMemory(QTreeWidgetItem *item)
+{
+    if(item->type() == TreeItemPic) {
+        delete item;
+        item = nullptr;
+        return;
+    }
+
+    auto _item = dynamic_cast<ProTreeItem *>(item);
+    int child_count = _item->childCount();
+    for(int i = 0; i < child_count; i ++) {
+        auto child = _item->child(i);
+
+        if(child->type() == TreeItemDir || child->type() == TreeItemRoot || child->type() == TreeItemPro) {
+            releaseMemory(child);
+            continue;
+        }
+
+        delete child;
+        child = nullptr;
+    }
+
+    delete _item;
+    _item = nullptr;
+}
+
 
 void OpenTreeThread::run()
 {

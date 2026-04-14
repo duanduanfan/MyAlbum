@@ -11,6 +11,8 @@ public:
     explicit OpenTreeThread(const QString &src_path, int file_count,
                             QTreeWidget *self, QObject *parent = nullptr);
 
+    ~OpenTreeThread();
+
     void OpenProTree(const QString &src_path, int &file_count, QTreeWidget *self);
 
 protected:
@@ -24,6 +26,8 @@ private:
     QTreeWidget *_self;
     bool _bstop;
     QTreeWidgetItem *_root;
+
+    void releaseMemory(QTreeWidgetItem *item);
 public slots:
     void SlotCancelProgress();
 signals:
