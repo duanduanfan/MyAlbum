@@ -15,6 +15,7 @@ release/protreethread.o
 release/protreewidget.o
 release/removeprodialog.o
 release/slideshowdig.o
+release/videodialog.o
 release/wizard.o
 release/qrc_res.o
 release/moc_confirmpage.o
@@ -30,4 +31,5 @@ release/moc_protreethread.o
 release/moc_protreewidget.o
 release/moc_removeprodialog.o
 release/moc_slideshowdig.o
+release/moc_videodialog.o
 release/moc_wizard.o

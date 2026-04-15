@@ -29,6 +29,19 @@
         <file>icon/right.png</file>
         <file>icon/slideshow.png</file>
         <file>style/style.qss</file>
-        <file>icon/show.jpeg</file>
+        <file>icon/video.png</file>
+        <file>icon/videoNext.png</file>
+        <file>icon/videoNext_hover.png</file>
+        <file>icon/videoNext_press.png</file>
+        <file>icon/videoPause.png</file>
+        <file>icon/videoPause_hover.png</file>
+        <file>icon/videoPause_press.png</file>
+        <file>icon/videoPlay.png</file>
+        <file>icon/videoPlay_hover.png</file>
+        <file>icon/videoPlay_press.png</file>
+        <file>icon/videoPrevious.png</file>
+        <file>icon/videoPrevious_hover.png</file>
+        <file>icon/videoPrevious_press.png</file>
+        <file>icon/slider.png</file>
     </qresource>
 </RCC>

@@ -114,3 +114,69 @@ SlideShowDig {
 #preListWidget::item:selected {
     border: 2px solid #ffffff;
 }
+
+QLabel#videoLab {
+    border-color: #9F9F9F;
+    border-style: solid;
+    border-width: 1px 1px 1px 1px;
+    padding: 10px;
+    background: rgb(64, 66, 68);
+}
+
+QWidget#videoWid {
+    color: rgb(231, 231, 231);
+    background-color: rgb(46, 47, 48);
+    border: 0px;
+}
+
+VideoDialog {
+    color: rgb(231, 231, 231);
+    background-color: rgb(46, 47, 48);
+    border: 0px;
+}
+
+#volumeSlider::handle:horizontal{
+    width:  10px;
+    height: 10px;
+    margin: -6px 0;
+    border-radius: 5px;
+    background-color: rgb(255, 255, 255);
+}
+
+#volumeSlider::groove:horizontal{
+    height: 6px;
+    left: 0px;
+    right: 0px;
+    border: 0px;
+    border-radius:3px;
+    background: rgba(0,0,0,50);
+}
+
+#volumeSlider::sub-page:horizontal{
+    background:rgba(80,166,234,1);
+}
+
+#proGressSlider::sub-page:horizontal{
+    background: rgb(106,90,205);
+}
+
+#proGressSlider::groove:horizontal{
+    height: 3px;
+    left: 0px;
+    right: 0px;
+    border: 0px;
+    border-radius: 1px;
+    background: rgba(0,0,0,50);
+}
+
+#proGressSlider::handle:horizontal{
+    width:  6px;
+    height: 6px;
+    margin: -3px 0;
+    border-radius: 3px;
+    background-color: rgb(255, 255, 255);
+}
+
+#speedBox {
+
+}

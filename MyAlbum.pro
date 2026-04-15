@@ -26,6 +26,7 @@ SOURCES += \
     protreewidget.cpp \
     removeprodialog.cpp \
     slideshowdig.cpp \
+    videodialog.cpp \
     wizard.cpp
 
 HEADERS += \
@@ -46,6 +47,7 @@ HEADERS += \
     protreewidget.h \
     removeprodialog.h \
     slideshowdig.h \
+    videodialog.h \
     wizard.h
 
 FORMS += \
@@ -56,6 +58,7 @@ FORMS += \
     protree.ui \
     removeprodialog.ui \
     slideshowdig.ui \
+    videodialog.ui \
     wizard.ui
 
 # Default rules for deployment.

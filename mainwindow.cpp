@@ -12,7 +12,7 @@
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
+    , ui(new Ui::MainWindow), _videoWidget(nullptr)
 {
     ui->setupUi(this);
 
@@ -36,8 +36,14 @@ MainWindow::MainWindow(QWidget *parent)
     act_music->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_M));
     menu_set->addAction(act_music);
 
+    // 设置视频播放模式
+    QAction *act_video = new QAction(QIcon(":/icon/video.png"), tr("视频播放"), this);
+    act_video->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_P));
+    menu_set->addAction(act_video);
+
     connect(act_create_pro, &QAction::triggered, this, &MainWindow::SlotCreatePro);
     connect(act_open_pro, &QAction::triggered, this, &MainWindow::SlotOpenPro);
+    connect(act_video, &QAction::triggered, this, &MainWindow::SlotPlayVideo);
 
     _protree = new ProTree;
     ui->proLayout->addWidget(_protree);
@@ -105,6 +111,12 @@ void MainWindow::SlotOpenPro(bool)
 
     QString import_path = fileNames.at(0);
     emit SigOpenPro(import_path);
+}
+
+void MainWindow::SlotPlayVideo(bool)
+{
+    _videoWidget = std::make_shared<VideoDialog>(this);
+    _videoWidget->show();
 }
 
 
